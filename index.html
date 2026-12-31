@@ -1001,16 +1001,6 @@
             box-shadow: 4px 0 18px rgba(35, 57, 82, 0.12);
         }
 
-        .sidebar-logo {
-            height: 74px;
-            padding: 9px 12px;
-            margin-bottom: 26px;
-            border: 1px solid rgba(255, 255, 255, 0.72);
-            border-radius: 12px;
-            background: #fff;
-            box-shadow: 0 4px 14px rgba(8, 24, 42, 0.16);
-        }
-
         .sidebar-menu li {
             margin-bottom: 6px;
         }
@@ -1406,6 +1396,17 @@
                 authCheckCompleted = true;
 
                 if (user) {
+                    if (!getSessionExpiration()) {
+                        setSessionExpiration();
+                    }
+
+                    if (isSessionExpired()) {
+                        handleSessionExpired();
+                        return;
+                    }
+
+                    scheduleSessionExpiration();
+
                     usuarioAtual = {
                         uid: user.uid,
                         email: user.email,

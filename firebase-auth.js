@@ -4,7 +4,6 @@
 
 let usuarioAtual = null;
 const SESSION_EXPIRATION_KEY = 'controleAtividadeSessaoExpiraEm';
-const SESSION_DURATION_MS = 5 * 60 * 60 * 1000; // 5 horas
 let sessionTimeoutId = null;
 
 function getSessionExpiration() {
@@ -13,9 +12,14 @@ function getSessionExpiration() {
 }
 
 function setSessionExpiration() {
-    const expiresAt = Date.now() + SESSION_DURATION_MS;
-    localStorage.setItem(SESSION_EXPIRATION_KEY, String(expiresAt));
-    console.log('Sessão expira em:', new Date(expiresAt).toISOString());
+    const now = new Date();
+    const expiresAt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 8, 15, 0, 0);
+    if (now.getTime() >= expiresAt.getTime()) {
+        expiresAt.setDate(expiresAt.getDate() + 1);
+    }
+
+    localStorage.setItem(SESSION_EXPIRATION_KEY, String(expiresAt.getTime()));
+    console.log('Sessão expira em:', expiresAt.toLocaleString());
 }
 
 function clearSessionExpiration() {
@@ -51,7 +55,7 @@ function scheduleSessionExpiration() {
 }
 
 function handleSessionExpired() {
-    console.log('Sessão expirada após 5 horas de atividade. Fazendo logout automático.');
+    console.log('Sessão expirada às 08:15. Fazendo logout automático.');
     clearSessionExpiration();
     if (window.auth) {
         window.auth.signOut().then(() => {

@@ -395,7 +395,6 @@
         window.auth = null;
         window.db = null;
         const SESSION_EXPIRATION_KEY = 'controleAtividadeSessaoExpiraEm';
-        const SESSION_DURATION_MS = 5 * 60 * 60 * 1000; // 5 horas
         
         function showAlert(message, type = 'error') {
             const alertContainer = document.getElementById('alertContainer');
@@ -417,9 +416,14 @@
         }
 
         function setSessionExpiration() {
-            const expiresAt = Date.now() + SESSION_DURATION_MS;
-            localStorage.setItem(SESSION_EXPIRATION_KEY, String(expiresAt));
-            console.log('Sessão válida até:', new Date(expiresAt).toISOString());
+            const now = new Date();
+            const expiresAt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 8, 15, 0, 0);
+            if (now.getTime() >= expiresAt.getTime()) {
+                expiresAt.setDate(expiresAt.getDate() + 1);
+            }
+
+            localStorage.setItem(SESSION_EXPIRATION_KEY, String(expiresAt.getTime()));
+            console.log('Sessão válida até:', expiresAt.toLocaleString());
         }
 
         function clearSessionExpiration() {
@@ -740,7 +744,7 @@
                 if (user) {
                     const expiresAt = getSessionExpiration();
                     if (!expiresAt) {
-                        console.log('Sessão ativa sem timestamp. Ajustando expiração para 5 horas.');
+                        console.log('Sessão ativa sem timestamp. Ajustando expiração para 08:15.');
                         setSessionExpiration();
                     }
 
