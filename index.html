@@ -1037,6 +1037,69 @@
             letter-spacing: -0.035em;
         }
 
+        .new-year-banner {
+            position: relative;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            isolation: isolate;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .fireworks-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .new-year-greeting,
+        .new-year-banner h1 {
+            position: relative;
+            z-index: 1;
+        }
+
+        .new-year-greeting {
+            color: #bd7810;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.015em;
+            background: linear-gradient(110deg, #9c5b08 5%, #f5d778 35%, #c78617 60%, #ffe9a0 80%, #a96309);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 7px rgba(211, 153, 38, 0.35));
+            animation: new-year-shimmer 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes new-year-shimmer {
+            from { transform: scale(1); filter: drop-shadow(0 2px 5px rgba(211, 153, 38, 0.25)); }
+            to { transform: scale(1.035); filter: drop-shadow(0 3px 13px rgba(211, 153, 38, 0.65)); }
+        }
+
+        @media (max-width: 600px) {
+            .new-year-banner {
+                min-height: 130px;
+            }
+
+            .new-year-greeting {
+                font-size: clamp(1.55rem, 7vw, 2.2rem);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .new-year-greeting {
+                animation: none;
+            }
+        }
+
         button {
             border-radius: 9px;
             box-shadow: 0 2px 5px rgba(35, 57, 82, 0.1);
@@ -1457,7 +1520,11 @@
 
     <div class="container">
         <div class="header">
-            <h1>Controle de Atividade</h1>
+            <div class="new-year-banner">
+                <canvas class="fireworks-canvas" aria-hidden="true"></canvas>
+                <p class="new-year-greeting">Feliz Ano Novo 2027!</p>
+                <h1>Controle de Atividade</h1>
+            </div>
             <div id="usuarioWidget" style="margin-top: 15px;"></div>
         </div>
 
@@ -4576,6 +4643,152 @@
         inputTicket.addEventListener('input', verificarTicketEmTempo);
 
         // ✅ Dados serão carregados após autenticação (veja onUsuarioAutenticado)
+    </script>
+    <script>
+        (function iniciarFogosDeArtificio() {
+            const canvas = document.querySelector('.fireworks-canvas');
+            const banner = canvas.parentElement;
+            const contexto = canvas.getContext('2d');
+            const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!contexto || movimentoReduzido) return;
+
+            let largura = 0;
+            let altura = 0;
+            let ultimoDisparo = 0;
+            let ultimoFrame = 0;
+            let identificadorAnimacao = null;
+            let intervaloDisparo = 250;
+            const particulas = [];
+            const foguetes = [];
+            const paleta = [42, 190, 285, 330, 52];
+
+            function redimensionarCanvas() {
+                const escala = Math.min(window.devicePixelRatio || 1, 2);
+                const limites = banner.getBoundingClientRect();
+                largura = limites.width;
+                altura = limites.height;
+                canvas.width = Math.round(largura * escala);
+                canvas.height = Math.round(altura * escala);
+                contexto.setTransform(escala, 0, 0, escala, 0, 0);
+            }
+
+            function lancarFoguete() {
+                const x = largura * (0.1 + Math.random() * 0.8);
+                foguetes.push({
+                    x,
+                    y: altura + 4,
+                    anteriorX: x,
+                    anteriorY: altura + 4,
+                    vx: (Math.random() - 0.5) * 0.8,
+                    velocidade: 2.6 + Math.random() * 1.5,
+                    alvoY: altura * (0.16 + Math.random() * 0.43),
+                    matiz: paleta[Math.floor(Math.random() * paleta.length)]
+                });
+            }
+
+            function explodir(foguete) {
+                const quantidade = 34 + Math.round(Math.random() * 12);
+                const formato = Math.floor(Math.random() * 3);
+
+                for (let indice = 0; indice < quantidade; indice += 1) {
+                    const angulo = (Math.PI * 2 * indice) / quantidade;
+                    const velocidadeBase = formato === 1 ? 2.3 : formato === 2 ? 1.7 : 1.2 + Math.random() * 1.7;
+                    const velocidade = velocidadeBase * (0.82 + Math.random() * 0.36);
+                    particulas.push({
+                        x: foguete.x,
+                        y: foguete.y,
+                        anteriorX: foguete.x,
+                        anteriorY: foguete.y,
+                        vx: Math.cos(angulo) * velocidade,
+                        vy: Math.sin(angulo) * velocidade,
+                        vida: formato === 2 ? 58 + Math.random() * 18 : 38 + Math.random() * 20,
+                        matiz: foguete.matiz + (Math.random() - 0.5) * 24,
+                        gravidade: formato === 2 ? 0.012 : 0.025,
+                        largura: formato === 1 ? 1.5 : 2
+                    });
+                }
+            }
+
+            function animar(tempo) {
+                if (document.hidden) {
+                    identificadorAnimacao = null;
+                    return;
+                }
+
+                if (tempo - ultimoFrame < 1000 / 30) {
+                    identificadorAnimacao = window.requestAnimationFrame(animar);
+                    return;
+                }
+
+                const passo = ultimoFrame ? Math.min((tempo - ultimoFrame) / (1000 / 60), 2) : 1;
+                ultimoFrame = tempo;
+                contexto.clearRect(0, 0, largura, altura);
+                if (tempo - ultimoDisparo > intervaloDisparo) {
+                    lancarFoguete();
+                    ultimoDisparo = tempo;
+                    intervaloDisparo = 210 + Math.random() * 115;
+                }
+
+                contexto.globalCompositeOperation = 'lighter';
+
+                for (let indice = foguetes.length - 1; indice >= 0; indice -= 1) {
+                    const foguete = foguetes[indice];
+                    foguete.anteriorX = foguete.x;
+                    foguete.anteriorY = foguete.y;
+                    foguete.x += foguete.vx * passo;
+                    foguete.y -= foguete.velocidade * passo;
+
+                    contexto.beginPath();
+                    contexto.moveTo(foguete.anteriorX, foguete.anteriorY);
+                    contexto.lineTo(foguete.x, foguete.y);
+                    contexto.strokeStyle = `hsla(${foguete.matiz}, 100%, 78%, 0.9)`;
+                    contexto.lineWidth = 2;
+                    contexto.stroke();
+
+                    if (foguete.y <= foguete.alvoY) {
+                        explodir(foguete);
+                        foguetes.splice(indice, 1);
+                    }
+                }
+
+                for (let indice = particulas.length - 1; indice >= 0; indice -= 1) {
+                    const particula = particulas[indice];
+                    particula.anteriorX = particula.x;
+                    particula.anteriorY = particula.y;
+                    particula.x += particula.vx * passo;
+                    particula.y += particula.vy * passo;
+                    particula.vy += particula.gravidade * passo;
+                    particula.vida -= passo;
+
+                    if (particula.vida <= 0) {
+                        particulas.splice(indice, 1);
+                        continue;
+                    }
+
+                    contexto.beginPath();
+                    contexto.moveTo(particula.anteriorX, particula.anteriorY);
+                    contexto.lineTo(particula.x, particula.y);
+                    contexto.globalAlpha = Math.min(particula.vida / 20, 0.95);
+                    contexto.strokeStyle = `hsl(${particula.matiz}, 100%, 68%)`;
+                    contexto.lineWidth = particula.largura;
+                    contexto.stroke();
+                }
+
+                contexto.globalAlpha = 1;
+                contexto.globalCompositeOperation = 'source-over';
+                identificadorAnimacao = window.requestAnimationFrame(animar);
+            }
+
+            redimensionarCanvas();
+            window.addEventListener('resize', redimensionarCanvas);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && identificadorAnimacao === null) {
+                    ultimoFrame = 0;
+                    identificadorAnimacao = window.requestAnimationFrame(animar);
+                }
+            });
+            identificadorAnimacao = window.requestAnimationFrame(animar);
+        })();
     </script>
 </body>
 </html>
