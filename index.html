@@ -567,63 +567,6 @@
             margin-bottom: 20px;
         }
 
-        /* Checkbox para Escrever Título */
-        .titulo-checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 8px;
-            margin-bottom: 8px;
-            font-size: 0.75em;
-        }
-
-        .titulo-checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-            accent-color: #5b8ec6;
-        }
-
-        .titulo-checkbox-group label {
-            margin: 0;
-            font-weight: 500;
-            color: #666;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        /* Campo de Título - inicialmente escondido */
-        .campo-titulo-wrapper {
-            display: none;
-            margin-bottom: 8px;
-        }
-
-        .campo-titulo-wrapper.ativo {
-            display: block;
-        }
-
-        .campo-titulo-wrapper input {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 0.85em;
-            transition: border-color 0.3s;
-        }
-
-        .campo-titulo-wrapper input:focus {
-            outline: none;
-            border-color: #5b8ec6;
-        }
-
-        .campo-titulo-wrapper label {
-            display: block;
-            font-size: 0.75em;
-            font-weight: 500;
-            color: #666;
-            margin-bottom: 3px;
-        }
-
         /* ✅ NOVO: Estilos para campo de reabrir atividade */
         .campo-reabrir-wrapper {
             margin-bottom: 8px;
@@ -763,7 +706,7 @@
 
         .kanban-tasks {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
             overflow-y: visible;
             padding-right: 6px;
@@ -1032,6 +975,388 @@
                 font-size: 0.9em;
             }
         }
+
+        :root {
+            color-scheme: light;
+            --argus-navy: #2c3e50;
+            --argus-blue: #5b8ec6;
+            --argus-blue-dark: #4a75b0;
+            --page-background: #f3f6fa;
+            --surface: #ffffff;
+            --border: #e2e9f1;
+            --text-primary: #29384a;
+            --text-muted: #718096;
+            --shadow-soft: 0 8px 24px rgba(35, 57, 82, 0.08);
+            --shadow-card: 0 3px 12px rgba(35, 57, 82, 0.08);
+        }
+
+        body {
+            background: var(--page-background);
+            color: var(--text-primary);
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #263b50 0%, var(--argus-navy) 100%);
+            padding: 22px 18px;
+            box-shadow: 4px 0 18px rgba(35, 57, 82, 0.12);
+        }
+
+        .sidebar-logo {
+            height: 74px;
+            padding: 9px 12px;
+            margin-bottom: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 14px rgba(8, 24, 42, 0.16);
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 6px;
+        }
+
+        .sidebar-menu a {
+            padding: 11px 14px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: #e7eef5;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sidebar-menu a:hover {
+            padding-left: 14px;
+            background: rgba(91, 142, 198, 0.2);
+            border-color: rgba(166, 199, 231, 0.18);
+        }
+
+        .sidebar-menu a.active {
+            background: var(--argus-blue);
+            border-left: 0;
+            box-shadow: 0 4px 12px rgba(10, 27, 46, 0.18);
+        }
+
+        .header {
+            margin-bottom: 26px;
+            padding: 20px 0 4px;
+        }
+
+        .header h1 {
+            color: var(--argus-navy);
+            font-size: clamp(2.25em, 3.2vw, 2.8em);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        button {
+            border-radius: 9px;
+            box-shadow: 0 2px 5px rgba(35, 57, 82, 0.1);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(35, 57, 82, 0.16);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(35, 57, 82, 0.12);
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid rgba(91, 142, 198, 0.35);
+            outline-offset: 2px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--argus-blue-dark);
+            box-shadow: 0 5px 12px rgba(74, 117, 176, 0.25);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #f05252;
+            box-shadow: 0 5px 12px rgba(240, 82, 82, 0.2);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: #40b95a;
+            box-shadow: 0 5px 12px rgba(64, 185, 90, 0.2);
+        }
+
+        .btn-reabrir-toggle {
+            border: 1px solid #bfd2e5;
+            background: #f7fafd;
+            color: #315f8b;
+            box-shadow: none;
+        }
+
+        .btn-reabrir-toggle:hover:not(:disabled) {
+            border-color: #8eafd0;
+            background: #edf4fb;
+            color: #244e77;
+            box-shadow: none;
+        }
+
+        .btn-reabrir-toggle[aria-pressed="true"] {
+            border-color: var(--argus-blue);
+            background: #e8f1fa;
+            color: var(--argus-navy);
+        }
+
+        input:not([type="checkbox"]),
+        select,
+        textarea {
+            border-color: #d8e1eb;
+            border-radius: 8px;
+            color: var(--text-primary);
+            background-color: var(--surface);
+        }
+
+        input:not([type="checkbox"]):focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--argus-blue);
+            box-shadow: 0 0 0 3px rgba(91, 142, 198, 0.13);
+        }
+
+        .filter-panel,
+        .kanban-wrapper {
+            border: 1px solid var(--border);
+            border-radius: 14px !important;
+            background: var(--surface);
+            box-shadow: var(--shadow-soft) !important;
+        }
+
+        .filter-panel {
+            padding: 16px !important;
+            margin-bottom: 16px !important;
+        }
+
+        .filter-panel > summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--argus-navy);
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .filter-panel > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .filter-panel > summary::after {
+            content: '+';
+            display: grid;
+            width: 26px;
+            height: 26px;
+            place-items: center;
+            border-radius: 8px;
+            background: #edf3f9;
+            color: var(--argus-blue-dark);
+            font-size: 1.2em;
+            line-height: 1;
+        }
+
+        .filter-panel[open] > summary {
+            margin-bottom: 12px;
+        }
+
+        .filter-panel[open] > summary::after {
+            content: '−';
+        }
+
+        .filter-panel > summary:focus-visible {
+            outline: 3px solid rgba(91, 142, 198, 0.35);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .filter-panel > summary:hover {
+            color: var(--argus-navy) !important;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .filter-grid label {
+            color: #526275;
+        }
+
+        .filter-grid input,
+        .filter-grid select {
+            min-height: 38px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-actions button {
+            min-height: 38px;
+        }
+
+        .kanban-wrapper {
+            padding: 18px !important;
+        }
+
+        .section-heading {
+            margin-bottom: 14px !important;
+            color: var(--argus-navy) !important;
+            font-size: 1.05em !important;
+            font-weight: 700 !important;
+        }
+
+        .kanban-column {
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #f7f9fc;
+        }
+
+        .kanban-column h4 {
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(91, 142, 198, 0.55);
+            color: var(--argus-navy);
+            font-size: 0.9em;
+            letter-spacing: 0.01em;
+        }
+
+        .kanban-card {
+            padding: 11px;
+            border: 1px solid #cbd8e6;
+            border-left: 3px solid var(--argus-blue);
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(35, 57, 82, 0.12);
+        }
+
+        .kanban-column:nth-child(1) .kanban-card,
+        .kanban-column:nth-child(2) .kanban-card {
+            min-height: 280px;
+        }
+
+        .kanban-card:hover {
+            box-shadow: 0 7px 18px rgba(45, 75, 108, 0.13);
+            transform: translateY(-2px);
+        }
+
+        .kanban-card-title {
+            color: var(--argus-navy);
+        }
+
+        .kanban-card-activity-identity {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 10px;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #cbd8e6;
+            color: #111111;
+            font-weight: 500;
+        }
+
+        .kanban-card-activity-field {
+            margin-bottom: 4px;
+            overflow-wrap: anywhere;
+            color: #111111;
+            font-weight: 500;
+        }
+
+        .kanban-card-activity-field strong,
+        .kanban-card-activity-identity strong,
+        .kanban-card-pause-description > strong {
+            color: #4a75b0;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .kanban-empty {
+            min-height: 110px;
+            color: #8794a4;
+            font-size: 0.9em;
+            grid-column: 1 / -1;
+        }
+
+        .kanban-pause-reason {
+            border: 1px solid #dfbd59;
+            border-radius: 8px;
+            background: #fff2c2;
+            color: #111111;
+            font-weight: 500;
+        }
+
+        .modal {
+            background-color: rgba(27, 42, 58, 0.48);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            border: 1px solid rgba(226, 233, 241, 0.85);
+            border-radius: 14px;
+            box-shadow: 0 18px 48px rgba(23, 39, 57, 0.22);
+        }
+
+        .modal-header {
+            color: var(--argus-navy);
+        }
+
+        .btn-iniciar-flutuante {
+            border-radius: 12px;
+            background: var(--argus-blue);
+            box-shadow: 0 8px 20px rgba(74, 117, 176, 0.28);
+        }
+
+        .btn-iniciar-flutuante:hover {
+            background: var(--argus-blue-dark);
+            box-shadow: 0 10px 24px rgba(74, 117, 176, 0.32);
+        }
+
+        @media (max-width: 1000px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filter-actions {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 12px;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                grid-column: auto;
+            }
+
+            .kanban-wrapper {
+                padding: 13px !important;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .kanban-tasks {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -1138,9 +1463,9 @@
         <div class="ranking-container">
             <div class="main-content">
                 <!-- Card de Filtros -->
-                <div style="background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); padding: 12px; margin-bottom: 12px;">
-                    <h2 style="color: #5b8ec6; margin-bottom: 8px; font-size: 1.1em;">Filtros</h2>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; align-items: flex-end;">
+                <details class="filter-panel">
+                    <summary>Filtros</summary>
+                    <div class="filter-grid">
                         <!-- Campo de Pesquisa por Chave -->
                         <div style="display: flex; flex-direction: column;">
                             <label for="filtroChave" style="font-size: 0.85em; margin-bottom: 3px; font-weight: 500;">Chave</label>
@@ -1170,16 +1495,16 @@
                                 <option value="concluido">Concluído</option>
                             </select>
                         </div>
-                        <div style="display: flex; gap: 6px;">
-                            <button class="btn-primary" id="btnAplicarFiltros" style="padding: 6px 12px; font-size: 0.9em; flex: 1;">🔎</button>
-                            <button class="btn-danger" id="btnLimparFiltros" style="padding: 6px 12px; font-size: 0.9em; flex: 1;">↺</button>
+                        <div class="filter-actions">
+                            <button class="btn-primary" id="btnAplicarFiltros" title="Aplicar filtros" aria-label="Aplicar filtros" style="padding: 6px 12px; font-size: 0.9em; flex: 1;">🔎</button>
+                            <button class="btn-danger" id="btnLimparFiltros" title="Limpar filtros" aria-label="Limpar filtros" style="padding: 6px 12px; font-size: 0.9em; flex: 1;">↺</button>
                         </div>
                     </div>
-                </div>
+                </details>
 
             <!-- Kanban de Atividades -->
-                    <div class="kanban-wrapper" style="background: white; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); padding: 15px;">
-                        <h3 style="color: #5b8ec6; margin-bottom: 15px; font-size: 1.05em; font-weight: 600;">Kanban</h3>
+                    <div class="kanban-wrapper">
+                        <h3 class="section-heading">Kanban</h3>
                         <div class="kanban-container">
                             <div class="kanban-column">
                                 <h4>Em Andamento</h4>
@@ -1315,22 +1640,9 @@
                             <div id="ticketWarning" style="display: none; color: #c92a2a; font-size: 0.75em; margin-top: 3px;">⚠️ Este ticket já foi utilizado</div>
                         </div>
                         
-                        <!-- Opção de Escrever Título -->
-                        <div class="titulo-checkbox-group">
-                            <input type="checkbox" id="ativarTitulo" autocomplete="off">
-                            <label for="ativarTitulo">Escrever título</label>
-                        </div>
-
-                        <!-- Opção de Reabrir Atividade -->
-                        <div class="titulo-checkbox-group">
-                            <input type="checkbox" id="ativarReabrir" autocomplete="off">
-                            <label for="ativarReabrir">Reabrir Atividade</label>
-                        </div>
-                        
-                        <!-- Campo de Título - inicialmente escondido -->
-                        <div class="campo-titulo-wrapper" id="campoTituloWrapper">
-                            <label for="tituloModal">Título do Ticket</label>
-                            <input type="text" id="tituloModal" placeholder="Insira o título do ticket..." autocomplete="off">
+                        <div class="dados-form-group">
+                            <label for="tituloModal">Título</label>
+                            <input type="text" id="tituloModal" placeholder="Digite o título..." autocomplete="off">
                         </div>
 
                         <!-- Campo para Reabrir Atividade - inicialmente escondido -->
@@ -1356,6 +1668,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
+                    <button type="button" class="btn-reabrir-toggle" id="btnReabrirAtividade" aria-controls="campoReabrirWrapper" aria-expanded="false" aria-pressed="false">Reabrir Atividade</button>
                     <button type="button" class="btn-danger" id="btnCancelarIniciar" style="background: #999;">Cancelar</button>
                     <button type="button" class="btn-primary" id="btnConfirmarIniciar">Iniciar</button>
                 </div>
@@ -1553,11 +1866,10 @@
         const btnIniciarFlutante = document.getElementById('btnIniciarFlutante');
         const modalIniciarAtividade = document.getElementById('modalIniciarAtividade');
         const btnCancelarIniciar = document.getElementById('btnCancelarIniciar');
-        const checkboxTitulo = document.getElementById('ativarTitulo');
-        const campoTituloWrapper = document.getElementById('campoTituloWrapper');
+        const btnReabrirAtividade = document.getElementById('btnReabrirAtividade');
         const inputTitulo = document.getElementById('tituloModal');
         const ticketWarning = document.getElementById('ticketWarning');
-        const checkboxReabrir = document.getElementById('ativarReabrir');
+        let reabrirAtividadeAtiva = false;
         const campoReabrirWrapper = document.getElementById('campoReabrirWrapper');
         const selectReabrir = document.getElementById('selectReabrir');
         const buscarTicketReabrir = document.getElementById('buscarTicketReabrir');
@@ -1764,6 +2076,41 @@
             return new Date().toISOString();
         }
 
+        function obterTimestampInicioKanban(atividade) {
+            const tempoInicio = Number(atividade?.tempoInicio);
+            if (Number.isFinite(tempoInicio) && tempoInicio > 0) return tempoInicio;
+
+            const dataInicio = String(atividade?.dataInicio || atividade?.data || '').trim();
+            const horaInicio = String(atividade?.horaInicio || atividade?.hora || '00:00:00').trim();
+            const dataBrasileira = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dataInicio);
+            if (dataBrasileira) {
+                const horario = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(horaInicio) || [];
+                const data = new Date(
+                    Number(dataBrasileira[3]),
+                    Number(dataBrasileira[2]) - 1,
+                    Number(dataBrasileira[1]),
+                    Number(horario[1] || 0),
+                    Number(horario[2] || 0),
+                    Number(horario[3] || 0)
+                );
+                if (!Number.isNaN(data.getTime())) return data.getTime();
+            }
+
+            const timestamp = Date.parse(`${dataInicio}T${horaInicio}`);
+            if (Number.isFinite(timestamp)) return timestamp;
+
+            const dataCriacao = atividade?.data_criacao ? Date.parse(atividade.data_criacao) : NaN;
+            return Number.isFinite(dataCriacao) ? dataCriacao : null;
+        }
+
+        function compararAtividadesPorInicio(a, b) {
+            const inicioA = obterTimestampInicioKanban(a);
+            const inicioB = obterTimestampInicioKanban(b);
+            if (inicioA === null) return inicioB === null ? 0 : 1;
+            if (inicioB === null) return -1;
+            return inicioA - inicioB;
+        }
+
         // ✅ Carregar dados do Firebase (com fallback para localStorage)
         let firebaseTimeout = null;
         function carregarDados() {
@@ -1781,7 +2128,7 @@
 
                     atividades = normalizarAtividades(dados.atividades);
 
-                    const emAndamentoSalvas = dados.atividadesEmAndamento || [];
+                    const emAndamentoSalvas = normalizarAtividades(dados.atividadesEmAndamento);
                     const novosIds = emAndamentoSalvas.map(a => a.id);
 
                     // Limpar cronômetros removidos
@@ -1838,7 +2185,7 @@
             }
             const emAndamentoSalvas = localStorage.getItem('atividadesEmAndamento');
             if (emAndamentoSalvas) {
-                atividadesEmAndamento = JSON.parse(emAndamentoSalvas).map(a => ({ 
+                atividadesEmAndamento = normalizarAtividades(JSON.parse(emAndamentoSalvas)).map(a => ({
                     ...a, 
                     tempoInicio: a.tempoInicio,
                     chaveAtividade: a.chaveAtividade // ✅ PRESERVAR chave exatamente como está
@@ -2044,7 +2391,7 @@
             
             const nome = inputNome.value.trim();
             const descricao = document.getElementById('descricaoModal').value.trim() || atividade.descricao;
-            const titulo = checkboxTitulo.checked ? inputTitulo.value.trim() : (atividade.titulo || '');
+            const titulo = inputTitulo.value.trim() || (atividade.titulo || '');
             
             const agora = new Date();
             let atividadePeriodo = atividade;
@@ -2134,10 +2481,11 @@
             inputNome.value = '';
             inputTicket.value = '';
             document.getElementById('descricaoModal').value = '';
-            checkboxTitulo.checked = false;
             inputTitulo.value = '';
-            campoTituloWrapper.classList.remove('ativo');
-            checkboxReabrir.checked = false;
+            inputTitulo.disabled = false;
+            reabrirAtividadeAtiva = false;
+            btnReabrirAtividade.setAttribute('aria-expanded', 'false');
+            btnReabrirAtividade.setAttribute('aria-pressed', 'false');
             campoReabrirWrapper.style.display = 'none';
             selectReabrir.value = '';
             buscarTicketReabrir.value = '';
@@ -2265,29 +2613,21 @@
             }
         }
 
-        // ✅ Alternar visibilidade do campo de título
-        function alternarCampoTitulo() {
-            if (checkboxTitulo.checked) {
-                campoTituloWrapper.classList.add('ativo');
-                inputTitulo.focus();
-            } else {
-                campoTituloWrapper.classList.remove('ativo');
-                inputTitulo.value = ''; // Limpar o campo ao desativar
-            }
-        }
-
         // ✅ NOVO: Alternar visibilidade do campo de reabrir atividade
         function alternarCampoReabrir() {
-            if (checkboxReabrir.checked) {
+            reabrirAtividadeAtiva = !reabrirAtividadeAtiva;
+            const estadoExpandido = String(reabrirAtividadeAtiva);
+            btnReabrirAtividade.setAttribute('aria-expanded', estadoExpandido);
+            btnReabrirAtividade.setAttribute('aria-pressed', estadoExpandido);
+
+            if (reabrirAtividadeAtiva) {
                 campoReabrirWrapper.style.display = 'block';
                 popularSelectReabrir();
                 atualizarCampoMotivoReabertura();
                 buscarTicketReabrir.focus();
-                // Desmarcar checkbox de título para evitar conflito
-                checkboxTitulo.checked = false;
-                campoTituloWrapper.classList.remove('ativo');
                 // Manter o nome habilitado para identificar quem está reabrindo
                 inputTicket.disabled = true;
+                inputTitulo.disabled = true;
                 document.getElementById('descricaoModal').disabled = true;
             } else {
                 campoReabrirWrapper.style.display = 'none';
@@ -2299,6 +2639,7 @@
                 // Habilitar campos novamente
                 inputNome.disabled = false;
                 inputTicket.disabled = false;
+                inputTitulo.disabled = false;
                 document.getElementById('descricaoModal').disabled = false;
             }
         }
@@ -2490,7 +2831,7 @@
             console.log('📌 Função iniciarAtividade() chamada');
 
             // ✅ NOVO: Verificar se está reabrindo atividade
-            if (checkboxReabrir.checked) {
+            if (reabrirAtividadeAtiva) {
                 const atividadeId = selectReabrir.value;
                 console.log('🔄 Reabrir atividade - valor do select:', atividadeId, 'tipo:', typeof atividadeId);
                 
@@ -2527,7 +2868,7 @@
                 const nome = inputNome.value.trim();
                 const ticket = inputTicket.value.trim();
                 const descricao = document.getElementById('descricaoModal').value.trim();
-                const titulo = checkboxTitulo.checked ? inputTitulo.value.trim() : '';
+                const titulo = inputTitulo.value.trim();
 
                 console.log('✅ Valores capturados:', { nome, ticket, descricao, titulo });
 
@@ -2993,7 +3334,7 @@
             // Atualizar Kanban "Em Andamento"
             const kanbanCardElement = document.querySelector(`[data-kanban-atividade-id="${atividadeId}"]`);
             if (kanbanCardElement) {
-                const kanbanDuracaoElement = kanbanCardElement.querySelector('.kanban-duracao-display');
+                const kanbanDuracaoElement = kanbanCardElement.querySelector('.kanban-duracao-value');
                 if (kanbanDuracaoElement) {
                     kanbanDuracaoElement.textContent = formatarTempo(duracao);
                 }
@@ -3747,13 +4088,9 @@
                 }
             });
 
-            // Ordenar por data e hora de início (mais recente primeiro) para cada grupo
+            // Ordenar cada grupo do início mais antigo para o mais recente
             Object.keys(atividadesGrupadasPorStatus).forEach(status => {
-                atividadesGrupadasPorStatus[status].sort((a, b) => {
-                    const dataA = new Date(`${a.dataInicio} ${a.horaInicio || '00:00:00'}`);
-                    const dataB = new Date(`${b.dataInicio} ${b.horaInicio || '00:00:00'}`);
-                    return dataB - dataA;
-                });
+                atividadesGrupadasPorStatus[status].sort(compararAtividadesPorInicio);
             });
 
             // Renderizar Em Andamento
@@ -3765,33 +4102,25 @@
                     return `
                         <div class="kanban-card" data-kanban-atividade-id="${atividade.id}">
                             <div class="kanban-card-content">
-                                <div class="kanban-card-header">
-                                    <span class="kanban-card-title">${atividadeFoiRetomadaPorOutroColaborador(atividade) ? `TICKET: ${atividade.ticket} Retomado` : atividade.isReabertura ? `TICKET: ${atividade.ticket} Reaberto` : `🎟️ Ticket: ${atividade.ticket}`}</span>
+                                <div class="kanban-card-activity-identity">
+                                    <span><strong>Ticket:</strong> ${atividade.ticket}</span>
+                                    <span><strong>Chave:</strong> ${atividade.chaveAtividade || '—'}</span>
                                 </div>
-                                ${atividade.chaveAtividade ? `<div class="kanban-card-subtitle" style="color: #9c27b0; font-weight: 600; font-size: 0.8em; margin-bottom: 3px; padding: 3px 6px; background: #f3e5f5; border-radius: 3px; display: inline-block;">🔑 ${atividade.chaveAtividade}</div>` : ''}
-                                ${atividade.titulo ? `<div class="kanban-card-subtitle" style="color: #51cf66; font-weight: 600; margin-bottom: 3px;">📌 ${atividade.titulo}</div>` : ''}
-                                <div class="kanban-card-subtitle" style="color: #667eea; font-style: italic; margin-bottom: 3px;">📝 ${atividade.descricao || 'Sem descrição'}</div>
-                                ${atividadeFoiRetomadaPorOutroColaborador(atividade) ? `
-                                <div class="kanban-card-subtitle"><strong>Criado por:</strong> ${obterNomeCriadorAtividade(atividade)}</div>
-                                <div class="kanban-card-subtitle"><strong>Retomado por:</strong> ${obterNomeRetomadorAtividade(atividade)}</div>
-                                ` : atividade.isReabertura ? `
-                                <div class="kanban-card-subtitle"><strong>Ticket criado por:</strong> ${obterNomeColaborador(atividade)}</div>
-                                <div class="kanban-card-subtitle"><strong>Reaberto por:</strong> ${obterNomeColaborador({ nome: atividade.reaberto_por }, obterNomeColaborador(atividade))}</div>
-                                ` : `
-                                <div class="kanban-card-subtitle"><strong>Colaborador:</strong> ${obterNomeColaborador(atividade)}</div>
-                                `}
-                                <div class="kanban-card-subtitle"><strong>Data:</strong> ${atividade.dataInicio}</div>
-                                <div class="kanban-card-subtitle"><strong>Início:</strong> ${atividade.horaInicio}</div>
-                                <div class="kanban-card-subtitle kanban-duracao-display" style="color: #667eea; font-weight: bold; margin-top: 2px;">⏱️ ${formatarTempo(duracao)}</div>
+                                <div class="kanban-card-activity-field"><strong>Título:</strong> ${atividade.titulo || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Descrição:</strong> ${atividade.descricao || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Colaborador:</strong> ${obterResponsavelAtividade(atividade).nome}</div>
+                                <div class="kanban-card-activity-field"><strong>Data:</strong> ${atividade.dataInicio || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Início:</strong> ${atividade.horaInicio || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Cronômetro:</strong> <span class="kanban-duracao-value">${formatarTempo(duracao)}</span></div>
                             </div>
                             <div class="kanban-card-actions">
-                                <button class="btn-danger btn-small" onclick="abrirModalPausarAtividade(${atividade.id})">⏸️ Pausar</button>
-                                <button class="btn-success btn-small" onclick="marcarComoConcluido(${atividade.id})">✓ Concluir</button>
+                                <button class="btn-danger btn-small" onclick="abrirModalPausarAtividade(${atividade.id})">Pausar</button>
+                                <button class="btn-success btn-small" onclick="marcarComoConcluido(${atividade.id})">Concluir</button>
                             </div>
                         </div>
                     `;
                 }).join('');
-                kanbanEmAndamento.innerHTML = `<div class="kanban-tasks">${cardsEmAndamento}</div>`;
+                kanbanEmAndamento.innerHTML = cardsEmAndamento;
             }
 
             // Renderizar Pausado
@@ -3802,32 +4131,27 @@
                     return `
                         <div class="kanban-card">
                             <div class="kanban-card-content">
-                                <div class="kanban-card-header">
-                                    <span class="kanban-card-title">${atividadeFoiRetomadaPorOutroColaborador(atividade) ? `TICKET: ${atividade.ticket} Retomado` : atividade.isReabertura ? `TICKET: ${atividade.ticket} Reaberto` : `🎟️ ${atividade.ticket}`}</span>
+                                <div class="kanban-card-activity-identity">
+                                    <span><strong>Ticket:</strong> ${atividade.ticket}</span>
+                                    <span><strong>Chave:</strong> ${atividade.chaveAtividade || '—'}</span>
                                 </div>
-                                ${atividade.chaveAtividade ? `<div class="kanban-card-subtitle" style="color: #9c27b0; font-weight: 600; font-size: 0.8em; margin-bottom: 3px; padding: 3px 6px; background: #f3e5f5; border-radius: 3px; display: inline-block;">🔑 ${atividade.chaveAtividade}</div>` : ''}
-                                ${atividade.titulo ? `<div class="kanban-card-subtitle" style="color: #51cf66; font-weight: 600; margin-bottom: 3px;">📌 ${atividade.titulo}</div>` : ''}
-                                <div class="kanban-card-subtitle" style="color: #667eea; font-style: italic; margin-bottom: 3px;">📝 ${atividade.descricao || 'Sem descrição'}</div>
-                                ${atividadeFoiRetomadaPorOutroColaborador(atividade) ? `
-                                <div class="kanban-card-subtitle"><strong>Criado por:</strong> ${obterNomeCriadorAtividade(atividade)}</div>
-                                <div class="kanban-card-subtitle"><strong>Retomado por:</strong> ${obterNomeRetomadorAtividade(atividade)}</div>
-                                ` : atividade.isReabertura ? `
-                                <div class="kanban-card-subtitle"><strong>Ticket criado por:</strong> ${obterNomeColaborador(atividade)}</div>
-                                <div class="kanban-card-subtitle"><strong>Reaberto por:</strong> ${obterNomeColaborador({ nome: atividade.reaberto_por }, obterNomeColaborador(atividade))}</div>
-                                ` : `
-                                <div class="kanban-card-subtitle"><strong>Colaborador:</strong> ${obterNomeColaborador(atividade)}</div>
-                                `}
-                                <div class="kanban-card-subtitle"><strong>Setor da pausa:</strong> ${kanbanState[atividade.id]?.grupoPausa || 'Não definido'}</div>
-                                <div class="kanban-pause-reason">💬 ${kanbanState[atividade.id]?.motivoPausa || ''}</div>
+                                <div class="kanban-card-activity-field"><strong>Título:</strong> ${atividade.titulo || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Descrição:</strong> ${atividade.descricao || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Colaborador:</strong> ${obterResponsavelAtividade(atividade).nome}</div>
+                                <div class="kanban-card-activity-field"><strong>Setor da pausa:</strong> ${kanbanState[atividade.id]?.grupoPausa || 'Não definido'}</div>
+                                <div class="kanban-card-pause-description">
+                                    <strong>Descrição da pausa:</strong>
+                                    <div class="kanban-pause-reason">${kanbanState[atividade.id]?.motivoPausa || '—'}</div>
+                                </div>
                             </div>
                             <div class="kanban-card-actions">
-                                <button class="btn-primary btn-small" onclick="retomarAtividade(${atividade.id})">▶️ Retomar</button>
-                                <button class="btn-success btn-small" onclick="marcarComoConcluido(${atividade.id})">✓ Concluir</button>
+                                <button class="btn-primary btn-small" onclick="retomarAtividade(${atividade.id})">Retomar</button>
+                                <button class="btn-success btn-small" onclick="marcarComoConcluido(${atividade.id})">Concluir</button>
                             </div>
                         </div>
                     `;
                 }).join('');
-                kanbanPausado.innerHTML = `<div class="kanban-tasks">${cardsPausado}</div>`;
+                kanbanPausado.innerHTML = cardsPausado;
             }
 
             // Renderizar Concluído (apenas 4 últimos)
@@ -3859,7 +4183,7 @@
             });
 
             // Mostrar todas as atividades concluídas
-            const todasConcluidas = todasConcluídas;
+            const todasConcluidas = [...todasConcluídas].sort(compararAtividadesPorInicio);
 
             if (todasConcluidas.length === 0) {
                 kanbanConcluido.innerHTML = '<div class="kanban-empty">Nenhuma atividade concluída</div>';
@@ -3891,7 +4215,7 @@
                         </div>
                     `;
                 }).join('');
-                kanbanConcluido.innerHTML = `<div class="kanban-tasks">${cardsConcluido}</div>`;
+                kanbanConcluido.innerHTML = cardsConcluido;
             }
         }
 
@@ -3932,6 +4256,9 @@
                     id: atividade.id,
                     chaveAtividade: atividade.chaveAtividade || '',
                     colaborador: obterNomeColaborador(atividade),
+                    titulo: atividade.titulo || '',
+                    descricao: atividade.descricao || '',
+                    tempoInicio: atividade.tempoInicio,
                     criador_ticket: atividade.criador_ticket || '',
                     criador_atividade: atividade.criador_atividade || '',
                     nome_usuario: atividade.nome_usuario || '',
@@ -4055,33 +4382,34 @@
                 }
             });
 
+            Object.values(atividadesGrupadasPorStatus).forEach(grupo => {
+                grupo.sort(compararAtividadesPorInicio);
+            });
+
             // Renderizar Em Andamento
             if (atividadesGrupadasPorStatus.em_andamento.length === 0) {
                 kanbanEmAndamento.innerHTML = '<div class="kanban-empty">Nenhuma atividade em andamento com os filtros</div>';
             } else {
                 const cardsEmAndamento = atividadesGrupadasPorStatus.em_andamento.map(atividade => {
+                    const duracao = new Date().getTime() - atividade.tempoInicio;
                     return `
-                        <div class="kanban-card">
+                        <div class="kanban-card" data-kanban-atividade-id="${atividade.id}">
                             <div class="kanban-card-content">
-                                <div class="kanban-card-header">
-                                    <span class="kanban-card-title">${atividadeFoiRetomadaPorOutroColaborador(atividade) ? `Ticket: ${atividade.ticket} Retomado` : atividade.isReabertura ? `Ticket: ${atividade.ticket} Reaberto` : `🎟️ Ticket: ${atividade.ticket}`}</span>
+                                <div class="kanban-card-activity-identity">
+                                    <span><strong>Ticket:</strong> ${atividade.ticket}</span>
+                                    <span><strong>Chave:</strong> ${atividade.chaveAtividade || '—'}</span>
                                 </div>
-                                <div class="kanban-card-subtitle" style="color: #667eea; font-style: italic; margin-bottom: 3px;">📝 ${atividade.observacao || 'Sem descrição'}</div>
-                                ${atividadeFoiRetomadaPorOutroColaborador(atividade)
-                                    ? `<div class="kanban-card-subtitle"><strong>Criado por:</strong> ${obterNomeCriadorAtividade(atividade)}</div><div class="kanban-card-subtitle"><strong>Retomado por:</strong> ${obterNomeRetomadorAtividade(atividade)}</div>`
-                                    : atividade.isReabertura
-                                        ? `<div class="kanban-card-subtitle"><strong>Reaberto por:</strong> ${obterNomeColaborador({ nome: atividade.reaberto_por }, atividade.colaborador)}</div>`
-                                        : `<div class="kanban-card-subtitle"><strong>Colaborador:</strong> ${atividade.colaborador}</div>`}
-                                <div class="kanban-card-subtitle"><strong>Data:</strong> ${atividade.data}</div>
-                                <div class="kanban-card-subtitle"><strong>Início:</strong> ${atividade.hora}</div>
-                                <div class="kanban-card-subtitle" style="color: #667eea; font-weight: bold; margin-top: 2px;">
-                                    ${atividade.observacao ? `📝 Obs: ${atividade.observacao.substring(0, 30)}...` : 'Sem observação'}
-                                </div>
+                                <div class="kanban-card-activity-field"><strong>Título:</strong> ${atividade.titulo || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Descrição:</strong> ${atividade.descricao || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Colaborador:</strong> ${obterResponsavelAtividade(atividade).nome}</div>
+                                <div class="kanban-card-activity-field"><strong>Data:</strong> ${atividade.data || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Início:</strong> ${atividade.hora || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Cronômetro:</strong> <span class="kanban-duracao-value">${formatarTempo(duracao)}</span></div>
                             </div>
                         </div>
                     `;
                 }).join('');
-                kanbanEmAndamento.innerHTML = `<div class="kanban-tasks">${cardsEmAndamento}</div>`;
+                kanbanEmAndamento.innerHTML = cardsEmAndamento;
             }
 
             // Renderizar Pausado
@@ -4092,22 +4420,23 @@
                     return `
                         <div class="kanban-card">
                             <div class="kanban-card-content">
-                                <div class="kanban-card-header">
-                                    <span class="kanban-card-title">${atividadeFoiRetomadaPorOutroColaborador(atividade) ? `Ticket: ${atividade.ticket} Retomado` : atividade.isReabertura ? `Ticket: ${atividade.ticket} Reaberto` : `🎟️ Ticket: ${atividade.ticket}`}</span>
+                                <div class="kanban-card-activity-identity">
+                                    <span><strong>Ticket:</strong> ${atividade.ticket}</span>
+                                    <span><strong>Chave:</strong> ${atividade.chaveAtividade || '—'}</span>
                                 </div>
-                                <div class="kanban-card-subtitle" style="color: #667eea; font-style: italic; margin-bottom: 3px;">📝 ${atividade.observacao || 'Sem descrição'}</div>
-                                ${atividadeFoiRetomadaPorOutroColaborador(atividade)
-                                    ? `<div class="kanban-card-subtitle"><strong>Criado por:</strong> ${obterNomeCriadorAtividade(atividade)}</div><div class="kanban-card-subtitle"><strong>Retomado por:</strong> ${obterNomeRetomadorAtividade(atividade)}</div>`
-                                    : atividade.isReabertura
-                                        ? `<div class="kanban-card-subtitle"><strong>Reaberto por:</strong> ${obterNomeColaborador({ nome: atividade.reaberto_por }, atividade.colaborador)}</div>`
-                                        : `<div class="kanban-card-subtitle"><strong>Colaborador:</strong> ${atividade.colaborador}</div>`}
-                                <div class="kanban-card-subtitle"><strong>Setor da pausa:</strong> ${atividade.grupoPausa || 'Não definido'}</div>
-                                <div class="kanban-pause-reason">💬 ${atividade.motivoPausa || ''}</div>
+                                <div class="kanban-card-activity-field"><strong>Título:</strong> ${atividade.titulo || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Descrição:</strong> ${atividade.descricao || '—'}</div>
+                                <div class="kanban-card-activity-field"><strong>Colaborador:</strong> ${obterResponsavelAtividade(atividade).nome}</div>
+                                <div class="kanban-card-activity-field"><strong>Setor da pausa:</strong> ${atividade.grupoPausa || 'Não definido'}</div>
+                                <div class="kanban-card-pause-description">
+                                    <strong>Descrição da pausa:</strong>
+                                    <div class="kanban-pause-reason">${atividade.motivoPausa || '—'}</div>
+                                </div>
                             </div>
                         </div>
                     `;
                 }).join('');
-                kanbanPausado.innerHTML = `<div class="kanban-tasks">${cardsPausado}</div>`;
+                kanbanPausado.innerHTML = cardsPausado;
             }
 
             // Renderizar Concluído
@@ -4132,7 +4461,7 @@
                         </div>
                     `;
                 }).join('');
-                kanbanConcluido.innerHTML = `<div class="kanban-tasks">${cardsConcluido}</div>`;
+                kanbanConcluido.innerHTML = cardsConcluido;
             }
         }
 
@@ -4227,8 +4556,7 @@
         btnLimparFiltros.addEventListener('click', limparFiltros);
 
         // ✅ Event Listeners para o formulário de iniciar atividade
-        checkboxTitulo.addEventListener('change', alternarCampoTitulo);
-        checkboxReabrir.addEventListener('change', alternarCampoReabrir);
+        btnReabrirAtividade.addEventListener('click', alternarCampoReabrir);
         buscarTicketReabrir.addEventListener('input', function() {
             popularSelectReabrir();
             atualizarCampoMotivoReabertura();
